@@ -6,6 +6,11 @@ of changes including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+### Python version queries
+
+Use `importlib.metadata.version("mqt-core")` in place of `mqt.core.__version__`
+and `mqt.core.version_info`. On the command line, use `mqt-core-cli --version`.
+
 ## [3.12.0]
 
 ### Shared-library ABI version

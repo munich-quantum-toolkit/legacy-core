@@ -10,13 +10,21 @@
 
 from __future__ import annotations
 
-__lazy_modules__ = {"argparse", "mqt.core._commands", "mqt.core._package_version"}
+__lazy_modules__ = {"importlib.metadata", "mqt.core._commands"}
 
 import argparse
 import sys
+from importlib.metadata import version
 
 from mqt.core._commands import cmake_dir, include_dir
-from mqt.core._package_version import __version__
+
+
+class _VersionAction(argparse.Action):
+    """Print the installed MQT Core version and exit."""
+
+    def __call__(self, parser: argparse.ArgumentParser, *_args: object, **_kwargs: object) -> None:
+        print(version("mqt-core"))
+        parser.exit()
 
 
 def main() -> None:
@@ -36,7 +44,7 @@ def main() -> None:
 
     """
     parser = argparse.ArgumentParser()
-    parser.add_argument("--version", action="version", version=__version__, help="Print version and exit.")
+    parser.add_argument("--version", action=_VersionAction, nargs=0, help="Print version and exit.")
 
     parser.add_argument(
         "--include_dir", action="store_true", help="Print the path to the mqt-core C++ include directory."

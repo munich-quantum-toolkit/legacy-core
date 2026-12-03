@@ -15,6 +15,10 @@ releases may include breaking changes.
 - ⬆️ Update [munich-quantum-toolkit/workflows] to `v3.0.0` ([**@denialhaag**])
 - ⬆️ Require Python 3.11.5 or newer ([#6]) ([**@denialhaag**])
 
+### Removed
+
+- 💥 Remove the Python package version attributes ([**@denialhaag**])
+
 ## [3.12.0] - 2026-11-08
 
 _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#3120)._

@@ -10,7 +10,7 @@
 
 from __future__ import annotations
 
-__lazy_modules__ = {"mqt.core._package_version", "pathlib", "sysconfig"}
+__lazy_modules__ = {"pathlib", "sysconfig"}
 
 import sys
 
@@ -28,7 +28,6 @@ if sys.platform == "win32":  # ruff:ignore[non-empty-init-module] This is actual
     del _dll_patch
 
 
-from mqt.core._package_version import __version__, version_info
 from mqt.core.load import load
 
-__all__ = ["__version__", "load", "version_info"]
+__all__ = ["load"]
