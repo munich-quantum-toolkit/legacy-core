@@ -393,8 +393,6 @@ strict = true
 testpaths = [ "test/python" ]
 
 
-[tool.coverage]
-
 [tool.coverage.run]
 source = [ "mqt.core" ]
 parallel = true

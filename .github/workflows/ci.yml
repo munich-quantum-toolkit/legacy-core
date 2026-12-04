@@ -19,8 +19,8 @@ jobs:
     name: 🔍 Change
     uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-change-detection.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
     with:
-      additional-cd-files: >-
-        [".github/workflows/ci.yml", "**/CMakeLists.txt", "!test/**/CMakeLists.txt", "cmake/**", "pyproject.toml"]
+      additional-docs-files: >-
+        ["{CHANGELOG,UPGRADING}.md", ".github/SUPPORT.md"]
     permissions:
       pull-requests: read
 
@@ -37,7 +37,7 @@ jobs:
       pull-requests: read # Shared publisher verifies preview commits
 
   cpp-tests-ubuntu:
-    name: 🇨‌ Test 🐧
+    name: 🇨 Test 🐧
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-cpp-tests)
     uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-cpp-tests-ubuntu.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
@@ -49,7 +49,7 @@ jobs:
       contents: read
 
   cpp-tests-macos:
-    name: 🇨‌ Test 🍎
+    name: 🇨 Test 🍎
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-cpp-tests)
     strategy:
@@ -66,7 +66,7 @@ jobs:
       contents: read
 
   cpp-tests-windows:
-    name: 🇨‌ Test 🏁
+    name: 🇨 Test 🏁
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-cpp-tests)
     strategy:
@@ -86,7 +86,7 @@ jobs:
       contents: read
 
   cpp-coverage:
-    name: 🇨‌ Coverage
+    name: 🇨 Coverage
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-cpp-tests)
     uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-cpp-coverage.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
@@ -95,7 +95,7 @@ jobs:
       id-token: write
 
   cpp-linter:
-    name: 🇨‌ Lint
+    name: 🇨 Lint
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-cpp-linter)
     uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-cpp-linter.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
@@ -173,7 +173,7 @@ jobs:
       - python-coverage
       - python-linter
       - packaging
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Decide whether the needed jobs succeeded or failed
         uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
