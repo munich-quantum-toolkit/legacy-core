@@ -38,7 +38,7 @@ def lint(session: nox.Session) -> None:
     mqt.nox.lint(session)
 
 
-@nox.session(name="cpp-lint", reuse_venv=True, venv_backend="uv")
+@nox.session(name="cpp-lint", reuse_venv=True)
 def cpp_lint(session: nox.Session) -> None:
     """Reproduce the CI cpp-linter check for changed or all C++ files."""
     all_files = session.posargs == ["--all"]
@@ -46,10 +46,7 @@ def cpp_lint(session: nox.Session) -> None:
         session.error("pass --all or at most one diff base")
     diff_base = session.posargs[0] if session.posargs else "origin/main"
 
-    if shutil.which("cmake") is None:
-        session.install("cmake")
-    if shutil.which("ninja") is None:
-        session.install("ninja")
+    utils.prepare_build_env(session)
     # Keep this group aligned with cpp-linter-action v2.21.0 and its inputs.
     session.install("--group", "cpp-lint")
 
@@ -126,93 +123,17 @@ def docs(session: nox.Session) -> None:
 
     Use "--non-interactive" to avoid serving. Pass "-b linkcheck" to check links.
     """
-    # Favor fast compilation for this short-lived documentation build.
-    session.env["SKBUILD_CMAKE_BUILD_TYPE"] = "Debug"
-    session.env["SKBUILD_CMAKE_ARGS"] = "-DCMAKE_VERIFY_INTERFACE_HEADER_SETS=OFF;-DENABLE_IPO=OFF"
-    utils.install(session, build_isolation=False, groups=["docs"])
-    # build the C++ API docs using doxygen
-    with session.chdir("docs"):
-        if shutil.which("doxygen") is None:
-            session.error("doxygen is required to build the C++ API docs")
-
-        Path("_build/doxygen").mkdir(parents=True, exist_ok=True)
-        session.run("doxygen", "Doxyfile", external=True)
-        Path("api/cpp").mkdir(parents=True, exist_ok=True)
-        session.run(
-            "breathe-apidoc",
-            "-o",
-            "api/cpp",
-            "-m",
-            "-f",
-            "-g",
-            "namespace",
-            "_build/doxygen/xml/",
-            external=True,
-        )
-
-    utils.run_sphinx(session)
+    mqt.nox.docs(session, build_isolation=False)
 
 
 @nox.session(reuse_venv=True)
 def stubs(session: nox.Session) -> None:
     """Generate type stubs for Python bindings using nanobind."""
-    env = {
-        "UV_PROJECT_ENVIRONMENT": session.virtualenv.location,
-        # Stub generation only imports the extension modules, so this build
-        # favors compilation speed over optimized code.
-        "SKBUILD_CMAKE_BUILD_TYPE": "MinSizeRel",
-        "SKBUILD_CMAKE_ARGS": "-DBUILD_MQT_CORE_QDMI_SC_DEVICE=OFF",
-    }
-
-    session.run("uv", "sync", "--inexact", "--only-group", "build", env=env)
-    session.run(
-        "uv",
-        "sync",
-        "--no-dev",
-        "--group",
-        "build",
-        "--no-build-isolation-package",
-        "mqt-core",  # build the project without isolation
-        env=env,
+    mqt.nox.stubs(
+        session,
+        modules=["mqt.core.ir", "mqt.core.dd", "mqt.core.qdmi"],
+        stubgen_args=["--pattern-file", "bindings/qdmi/patterns.txt"],
     )
-
-    package_root = Path(__file__).parent / "python" / "mqt" / "core"
-
-    session.run(
-        "python",
-        "-m",
-        "nanobind.stubgen",
-        "--recursive",
-        "--include-private",
-        "--output-dir",
-        str(package_root),
-        "--module",
-        "mqt.core.ir",
-        "--module",
-        "mqt.core.dd",
-        "--module",
-        "mqt.core.qdmi",
-        "--pattern-file",
-        "bindings/qdmi/patterns.txt",
-    )
-
-    pyi_files = list(package_root.glob("**/*.pyi"))
-
-    if not pyi_files:
-        session.warn("No .pyi files found")
-        return
-
-    if shutil.which("prek") is None:
-        session.install("prek")
-
-    # Allow both 0 (no issues) and 1 as success codes for fixing up stubs
-    success_codes = [0, 1]
-    session.run("prek", "run", "license-tools", "--files", *pyi_files, external=True, success_codes=success_codes)
-    session.run("prek", "run", "ruff-check", "--files", *pyi_files, external=True, success_codes=success_codes)
-    session.run("prek", "run", "ruff-format", "--files", *pyi_files, external=True, success_codes=success_codes)
-
-    # Run ruff-check again to ensure everything is clean
-    session.run("prek", "run", "ruff-check", "--files", *pyi_files, external=True)
 
 
 if __name__ == "__main__":
