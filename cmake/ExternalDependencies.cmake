@@ -20,19 +20,15 @@ if(BUILD_MQT_CORE_BINDINGS)
   find_package(nanobind CONFIG REQUIRED)
 endif()
 
-# cmake-format: off
 # renovate: datasource=github-releases depName=nlohmann/json
 set(JSON_TAG v3.12.0)
 string(REGEX REPLACE "^v" "" JSON_VERSION "${JSON_TAG}")
-FetchContent_Declare(
+fetchcontent_declare(
   nlohmann_json
   URL https://github.com/nlohmann/json/releases/download/${JSON_TAG}/json.tar.xz
-      FIND_PACKAGE_ARGS ${JSON_VERSION})
-set(JSON_SystemInclude
-    ON
-    CACHE INTERNAL "Treat JSON headers as system headers")
+  FIND_PACKAGE_ARGS ${JSON_VERSION})
+set(JSON_SystemInclude ON CACHE INTERNAL "Treat JSON headers as system headers")
 list(APPEND FETCH_PACKAGES nlohmann_json)
-# cmake-format: on
 
 if(BUILD_MQT_CORE_TESTS)
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
