@@ -102,11 +102,11 @@ jobs:
     with:
       clang-version: 23
       build-project: false
-      use-sccache-gha: false
       files-changed-only: true
-      setup-python: true
       install-pkgs: "nanobind==3.1.0"
+      setup-python: true
       cpp-linter-extra-args: "-std=c++20 -Wunused-template"
+      use-sccache-gha: false
     permissions:
       contents: read
       pull-requests: write # Needed to post review comments

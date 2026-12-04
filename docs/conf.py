@@ -60,7 +60,7 @@ extensions = [
     "sphinxext.opengraph",
 ]
 
-# Both builders execute notebooks that write to the same source directory.
+# Run the Markdown build after HTML so it can reuse the generated C++ API files.
 llms_txt_build_parallel = False
 
 source_suffix = [".rst", ".md"]
@@ -199,7 +199,7 @@ html_theme_options = {
 
 
 def build_cpp_api(app: Sphinx) -> None:
-    """Generate the Doxygen XML and Breathe pages.
+    """Generate the C++ API reference files.
 
     Raises:
         FileNotFoundError: If Doxygen is missing from PATH.
