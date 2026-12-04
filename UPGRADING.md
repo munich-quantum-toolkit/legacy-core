@@ -8,8 +8,10 @@ of changes including minor and patch releases, please refer to the
 
 ### Python version queries
 
-Use `importlib.metadata.version("mqt-core")` in place of `mqt.core.__version__`
-and `mqt.core.version_info`. On the command line, use `mqt-core-cli --version`.
+This release removes the attributes for querying the version of the Python
+package, `mqt.core.__version__` and `mqt.core.version_info`. Use
+`importlib.metadata.version("mqt-core")` to query the installed version. On the
+command line, use `mqt-core-cli --version`.
 
 ## [3.12.0]
 
