@@ -23,22 +23,27 @@ endif()
 # renovate: datasource=github-releases depName=nlohmann/json
 set(JSON_TAG v3.12.0)
 string(REGEX REPLACE "^v" "" JSON_VERSION "${JSON_TAG}")
-set(JSON_URL https://github.com/nlohmann/json/releases/download/${JSON_TAG}/json.tar.xz)
-set(JSON_SystemInclude ON CACHE INTERNAL "Treat the library headers like system headers")
-fetchcontent_declare(nlohmann_json URL ${JSON_URL} FIND_PACKAGE_ARGS ${JSON_VERSION})
+fetchcontent_declare(
+  nlohmann_json
+  URL https://github.com/nlohmann/json/releases/download/${JSON_TAG}/json.tar.xz
+  FIND_PACKAGE_ARGS ${JSON_VERSION})
+set(JSON_SystemInclude ON CACHE INTERNAL "Treat JSON headers as system headers")
 list(APPEND FETCH_PACKAGES nlohmann_json)
 
 if(BUILD_MQT_CORE_TESTS)
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
   # Disable the install instructions for GTest, as we do not need them.
   set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
-  set(GTEST_VERSION 1.17.0 CACHE STRING "Google Test version")
+  set(GTEST_VERSION 1.18.0 CACHE STRING "Minimum installed GoogleTest version")
   # renovate: datasource=github-tags depName=google/googletest
   set(GTEST_REV
       "063de7e9578f82b369302001269680b4b1553359" # tag=v1.18.0
-      CACHE STRING "Google Test identifier (tag, branch or commit hash)")
-  set(GTEST_URL https://github.com/google/googletest/archive/${GTEST_REV}.tar.gz)
-  fetchcontent_declare(googletest URL ${GTEST_URL} FIND_PACKAGE_ARGS ${GTEST_VERSION} NAMES GTest)
+      CACHE STRING "GoogleTest source revision")
+  fetchcontent_declare(
+    googletest
+    URL https://github.com/google/googletest/archive/${GTEST_REV}.tar.gz
+    EXCLUDE_FROM_ALL
+    FIND_PACKAGE_ARGS ${GTEST_VERSION} NAMES GTest)
   list(APPEND FETCH_PACKAGES googletest)
 endif()
 

@@ -6,6 +6,13 @@ of changes including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+### Python version queries
+
+This release removes the attributes for querying the version of the Python
+package, `mqt.core.__version__` and `mqt.core.version_info`. Use
+`importlib.metadata.version("mqt-core")` to query the installed version. On the
+command line, use `mqt-core-cli --version`.
+
 ## [3.12.0]
 
 ### Shared-library ABI version
@@ -337,7 +344,7 @@ reconstruction is available.
 `backend.run(memory=True)` preserves shot order. Results include classical
 register boundaries; failed jobs and invalid results raise on collection, and
 unsupported execution options are rejected. See the
-[backend requirements](https://mqt.readthedocs.io/projects/legacy-core/en/stable/qdmi/qdmi_backend.html#backend-requirements).
+[backend requirements](https://mqt.readthedocs.io/projects/legacy-core/stable/qdmi/qdmi_backend.html#backend-requirements).
 
 ### Private `nlohmann_json` dependency
 
@@ -964,7 +971,7 @@ access to QDMI devices.
 Install with Qiskit support: `uv pip install "mqt-core[qiskit]"`
 
 See the
-[Qiskit Backend documentation](https://mqt.readthedocs.io/projects/legacy-core/en/stable/qdmi/qdmi_backend.html)
+[Qiskit Backend documentation](https://mqt.readthedocs.io/projects/legacy-core/stable/qdmi/qdmi_backend.html)
 for details.
 
 ### Argument name changes in `QuantumComputation` and `CompoundOperation` dunder methods

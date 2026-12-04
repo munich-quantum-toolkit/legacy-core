@@ -11,15 +11,13 @@
 from __future__ import annotations
 
 import sys
-from importlib.metadata import PackageNotFoundError
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from subprocess import check_output
 from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 import pytest
-
-from mqt.core import __version__ as mqt_core_version
 
 if TYPE_CHECKING:
     from pytest_console_scripts import ScriptRunner
@@ -49,7 +47,7 @@ def test_cli_version(script_runner: ScriptRunner) -> None:
     """Test running the CLI with the --version argument."""
     ret = script_runner.run(["mqt-core-cli", "--version"])
     assert ret.success
-    assert mqt_core_version in ret.stdout
+    assert ret.stdout.strip() == version("mqt-core")
 
 
 def test_cli_include_dir(script_runner: ScriptRunner) -> None:
@@ -110,4 +108,4 @@ def test_cli_cmake_dir_not_found(script_runner: ScriptRunner) -> None:
 def test_cli_execute_module() -> None:
     """Test running the CLI by executing the mqt-core module."""
     output = check_output(["python", "-m", "mqt.core", "--version"])  # ruff:ignore[start-process-with-partial-path]
-    assert mqt_core_version in output.decode()
+    assert output.decode().strip() == version("mqt-core")
