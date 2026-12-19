@@ -155,7 +155,7 @@ build = [
   "scikit-build-core>=1.1",
 ]
 cpp-lint = [
-  "cpp-linter==1.16.1",
+  "cpp-linter==1.16.2",
   "nanobind~=3.1.0",
 ]
 
