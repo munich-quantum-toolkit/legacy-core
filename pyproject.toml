@@ -119,7 +119,7 @@ mqt-core-cli = "mqt.core.__main__:main"
 dev = [
   { include-group = "build" },
   { include-group = "test" },
-  "mqt-nox~=1.0.2",
+  "mqt-nox~=1.1.0",
 ]
 test = [
   "numpy>=2.1; python_version>='3.13'",
