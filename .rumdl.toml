@@ -16,5 +16,8 @@ headings = false
 reflow = true
 reflow-mode = "normalize"
 
+[MD052]
+shortcut-syntax = true
+
 [MD060]
 enabled = true
