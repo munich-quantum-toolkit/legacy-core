@@ -10,7 +10,7 @@
 # /// script
 # dependencies = [
 #   "nox>=2026.10.20",
-#   "mqt-nox~=1.0.2",
+#   "mqt-nox~=1.1.0",
 # ]
 # ///
 
@@ -18,7 +18,6 @@
 
 from __future__ import annotations
 
-import re
 import shutil
 from pathlib import Path
 
@@ -47,7 +46,7 @@ def cpp_lint(session: nox.Session) -> None:
     diff_base = session.posargs[0] if session.posargs else "origin/main"
 
     utils.prepare_build_env(session)
-    # Keep this group aligned with cpp-linter-action v2.21.0 and its inputs.
+    # Keep this group aligned with cpp-linter-action v3.0.2 and its inputs.
     session.install("--group", "cpp-lint")
 
     clang_tidy = shutil.which("clang-tidy-23") or shutil.which("clang-tidy")
@@ -72,8 +71,10 @@ def cpp_lint(session: nox.Session) -> None:
         external=True,
     )
 
-    output = session.run(
+    session.run(
         "cpp-linter",
+        "--strict=true",
+        "--extensions=c,C,cc,cpp,c++,cxx,cu,cuh,h,H,hh,hpp,h++,hxx,inc,inl,ipp,tpp",
         "--style=",
         "--tidy-checks=",
         f"--version={llvm_bin}",
@@ -86,17 +87,7 @@ def cpp_lint(session: nox.Session) -> None:
         f"--files-changed-only={'false' if all_files else 'true'}",
         "--lines-changed-only=false",
         *(() if all_files else (f"--diff-base={diff_base}",)),
-        "--jobs=0",
-        "--verbosity=info",
-        silent=True,
     )
-    session.log(output or "")
-    # cpp-linter's local backend logs its result but exits zero even on findings.
-    result = re.search(r"^INFO:CPP Linter:(\d+) checks-failed\r?$", output or "", re.MULTILINE)
-    if result is None:
-        session.error("cpp-linter did not report a check result")
-    if int(result[1]) != 0:
-        session.error(f"cpp-linter reported {result[1]} finding(s)")
 
 
 @nox.session(python=PYTHON_ALL_VERSIONS, reuse_venv=True, default=True)

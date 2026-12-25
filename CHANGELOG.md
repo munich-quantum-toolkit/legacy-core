@@ -704,7 +704,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#330)._
 - ✨ Add new pattern to MLIR pass `GateElimination` for identity gate removal
   ([#1140]) ([**@taminob**])
 - ✨ Add Clifford block collection pass to `CircuitOptimizer` module ([#885])
-  ([**jannikpflieger**], [**@burgholzer**])
+  ([**@jannikpflieger**], [**@burgholzer**])
 - ✨ Add `isControlled()` method to the `UnitaryInterface` MLIR class ([#1157])
   ([**@taminob**], [**@burgholzer**])
 - 📝 Integrate generated MLIR documentation ([#1147]) ([**@denialhaag**],
@@ -820,8 +820,8 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#310)._
 - ⬆️ Bump shared library ABI version from `3.0` to `3.1` ([#1047])
   ([**@denialhaag**])
 - ♻️ Switch from reference counting to mark-and-sweep garbage collection in
-  decision diagram package ([#1020]) ([**@MatthiasReumann**], [**burgholzer**],
-  [**q-inho**])
+  decision diagram package ([#1020]) ([**@MatthiasReumann**], [**@burgholzer**],
+  [**@q-inho**])
 - ♻️ Move the C++ code for the Python bindings to the top-level `bindings`
   directory ([#982]) ([**@denialhaag**])
 - ♻️ Move all Python code (no tests) to the top-level `python` directory
@@ -1259,7 +1259,7 @@ for previous changelogs._
 [**@pehamTom**]: https://github.com/pehamTom
 [**@MatthiasReumann**]: https://github.com/MatthiasReumann
 [**@denialhaag**]: https://github.com/denialhaag
-[**q-inho**]: https://github.com/q-inho
+[**@q-inho**]: https://github.com/q-inho
 [**@li-mingbao**]: https://github.com/li-mingbao
 [**@lavanya-m-k**]: https://github.com/lavanya-m-k
 [**@taminob**]: https://github.com/taminob
@@ -1268,6 +1268,7 @@ for previous changelogs._
 [**@lirem101**]: https://github.com/lirem101
 [**@keefehuang**]: https://github.com/keefehuang
 [**@rturrado**]: https://github.com/rturrado
+[**@jannikpflieger**]: https://github.com/jannikpflieger
 
 <!-- General links -->
 
