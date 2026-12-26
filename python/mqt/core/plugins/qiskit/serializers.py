@@ -296,7 +296,7 @@ class _ProgramSerializerRegistry:
 
         try:
             serializer = entry_point.load()
-        except Exception as exc:  # ruff:ignore[blind-except] One bad package must not break the others
+        except Exception as exc:  # ruff:ignore[catch-exception-or-base-exception] One bad package must not break the others
             warnings.warn(
                 f"Failed to load the program serializer for {fmt.name} from '{entry_point.value}': {exc}",
                 UserWarning,
@@ -323,7 +323,7 @@ def register_program_serializer(fmt: ProgramFormat, serializer: ProgramSerialize
         ValueError: If the format does not carry a serialized circuit, or if the
             format already has a serializer and ``replace`` is false. Raised by
             the registry this function delegates to.
-    """  # ruff:ignore[docstring-extraneous-exception] The delegate raises it, and a caller must know
+    """  # ruff:ignore[extraneous-docstring-exception] The delegate raises it, and a caller must know
     _REGISTRY.register(fmt, serializer, replace=replace)
 
 

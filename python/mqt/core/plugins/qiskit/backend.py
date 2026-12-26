@@ -204,7 +204,7 @@ def _serialize_to_qasm3(circuit: QuantumCircuit, backend: QDMIBackend) -> str:
     return qasm3.dumps(circuit, basis_gates=basis_gates)
 
 
-def _serialize_to_qasm2(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-argument]
+def _serialize_to_qasm2(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-parameter]
     """Serialize a circuit into an OpenQASM 2 program.
 
     Args:
@@ -659,7 +659,7 @@ class QDMIBackend(BackendV2):
         # Operation has unspecified qubit count or 3+ qubits -> assume it applies to all qubits
         return [None]
 
-    def _preprocess_circuit(self, circuit: QuantumCircuit) -> QuantumCircuit:  # ruff:ignore[no-self-use]
+    def _preprocess_circuit(self, circuit: QuantumCircuit) -> QuantumCircuit:  # ruff:ignore[unused-self]
         """Rewrite a bound circuit before validation and conversion.
 
         Called once per circuit in :meth:`run`, after parameter binding and

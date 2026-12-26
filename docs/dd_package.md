@@ -309,7 +309,9 @@ and
 \ket{1}\equiv\begin{bmatrix}0 & 1\end{bmatrix}^\top
 ```
 
-In each of the cases, one of the successors ends in the terminal node, while the other ends in a \emph{zero stub} (indicated by a black dot)---uncannily resembling the corresponding vector descriptions.
+In each of the cases, one of the successors ends in the terminal node, while the
+other ends in a \emph{zero stub} (indicated by a black dot)---uncannily
+resembling the corresponding vector descriptions.
 ````
 
 Building off the intuition of a single-qubit state, we can move to larger
@@ -322,7 +324,8 @@ Consider the following statevector of a three-qubit system:
 ```{math}
 \ket{\Psi} = \begin{bmatrix} \frac{1}{2\sqrt{2}} & \frac{1}{2\sqrt{2}} &  \frac{1}{2} & 0 & \frac{1}{2\sqrt{2}} & \frac{1}{2\sqrt{2}} & \frac{1}{2} & 0\end{bmatrix}^T
 ```
-Then, $\ket{\Psi}$ can be recursively split into equally-sized parts similar to {eq}`splitting`, i.e.,
+Then, $\ket{\Psi}$ can be recursively split into equally-sized parts similar to
+{eq}`splitting`, i.e.,
 ```{math}
 \overbrace{
 \overbrace{\begin{matrix}
@@ -364,8 +367,8 @@ Then, $\ket{\Psi}$ can be recursively split into equally-sized parts similar to 
 \end{matrix}}^{\ket{1q_1q_0}}
 }^{\ket{q_2q_1q_0}}
 ```
-where $q_2, q_1, q_0 \in \{0, 1\}$.
-This directly translates to the decision-diagram formalism:
+where $q_2, q_1, q_0 \in \{0, 1\}$. This directly translates to the
+decision-diagram formalism:
 
 ```{image} _static/dd-figure-04.svg
 :align: center
@@ -375,8 +378,11 @@ This directly translates to the decision-diagram formalism:
 :label: 3qbdd
 ```
 
-Each level of the decision diagram consists of decision nodes with corresponding left and right successor edges.
-These successors represent the path that leads to an amplitude where the local quantum system (corresponding to the _level_ of the node, annotated here with the labels) is in the $\ket{0}$ (left successor) or the $\ket{1}$ state (right successor).
+Each level of the decision diagram consists of decision nodes with corresponding
+left and right successor edges. These successors represent the path that leads
+to an amplitude where the local quantum system (corresponding to the _level_ of
+the node, annotated here with the labels) is in the $\ket{0}$ (left successor)
+or the $\ket{1}$ state (right successor).
 ````
 
 At this point, this has been just a one-to-one translation between the
@@ -397,7 +403,8 @@ not need to be represented twice, i.e.,
 :width: 40%
 ```
 
-From a memory perspective, this reduction alone has compressed the overall memory required to represent the state by 50\%.
+From a memory perspective, this reduction alone has compressed the overall
+memory required to represent the state by 50\%.
 ````
 
 Identifying redundancies in these kinds of representations heavily depends on
@@ -428,10 +435,14 @@ following _normalized_ and _reduced_ decision diagram:
 :width: 35%
 ```
 
-The first two levels ($q_2$ and $q_1$) of the above diagram naturally encode that the respective qubits have a $50/50$ chance to be in $\ket{0}$ and $\ket{1}$ (since $\vert1/\sqrt{2}\vert^2 = 0.5$).
-Meanwhile, the bottom level ($q_0$) encodes that the probability of $q_0$ depends on the state of $q_1$.
-If $q_1$ is in the $\ket{0}$ state (following the left successor), then $q_0$ has probability $0.5$ for both $\ket{0}$ and $\ket{1}$.
-If $q_1$ is in the $\ket{1}$ state (following the right successor), it is guaranteed that the remaining qubit is in the $\ket{0}$ state.
+The first two levels ($q_2$ and $q_1$) of the above diagram naturally encode
+that the respective qubits have a $50/50$ chance to be in $\ket{0}$ and
+$\ket{1}$ (since $\vert1/\sqrt{2}\vert^2 = 0.5$). Meanwhile, the bottom level
+($q_0$) encodes that the probability of $q_0$ depends on the state of $q_1$. If
+$q_1$ is in the $\ket{0}$ state (following the left successor), then $q_0$ has
+probability $0.5$ for both $\ket{0}$ and $\ket{1}$. If $q_1$ is in the $\ket{1}$
+state (following the right successor), it is guaranteed that the remaining qubit
+is in the $\ket{0}$ state.
 ````
 
 Overall, statevectors are represented as decision diagrams conceptually
@@ -504,7 +515,8 @@ The following shows decision diagram representations for selected
 :width: 65%
 ```
 
-The last equivalence demonstrates how a common factor between the edge weights can be pulled out and attached to the incoming (root) edge.
+The last equivalence demonstrates how a common factor between the edge weights
+can be pulled out and attached to the incoming (root) edge.
 ````
 
 The generalization to larger matrices works analogously to the vector case. To
@@ -542,7 +554,8 @@ R_{xx} \Bigl(\theta = \frac{\pi}{2} \Bigl) = \frac{1}{\sqrt{2}}\begin{bmatrix}
 \end{bmatrix}.
 ```
 
-This matrix is equivalent to blocks of $2 \times 2$ matrices corresponding to the identity $I$ and the Pauli-$X$ matrix, i.e.,
+This matrix is equivalent to blocks of $2 \times 2$ matrices corresponding to
+the identity $I$ and the Pauli-$X$ matrix, i.e.,
 
 ```{math}
 :label: rxxmat
@@ -552,7 +565,8 @@ I & -iX \\
 \end{bmatrix}.
 ```
 
-The corresponding (already reduced) decision diagram has the following structure:
+The corresponding (already reduced) decision diagram has the following
+structure:
 
 ```{image} _static/dd-figure-09.svg
 :align: center
@@ -560,8 +574,11 @@ The corresponding (already reduced) decision diagram has the following structure
 ```
 
 Notice how the decision diagram naturally resembles the structure of the matrix.
-The nodes at the bottom represent the identity and the $X$ matrix while the node at the top encodes the redundancy of the upper left quadrant and the bottom right quadrant, as well as the upper right and lower left quadrant in [](#rxxmat).
-Similarly to the vector example above, exploiting redundancy has halved the overall memory requirement.
+The nodes at the bottom represent the identity and the $X$ matrix while the node
+at the top encodes the redundancy of the upper left quadrant and the bottom
+right quadrant, as well as the upper right and lower left quadrant in
+[](#rxxmat). Similarly to the vector example above, exploiting redundancy has
+halved the overall memory requirement.
 ````
 
 Again, some interesting properties to point out:

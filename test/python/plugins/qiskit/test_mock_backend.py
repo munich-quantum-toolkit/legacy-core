@@ -279,7 +279,7 @@ class MockQDMIDevice:
     def try_submit_job(program: object, program_format: ProgramFormat, num_shots: int) -> None:
         """Reject native lists so tests exercise scalar fallback."""
 
-    def submit_job(self, program: str, program_format: ProgramFormat, num_shots: int) -> MockJob:  # ruff:ignore[unused-method-argument]
+    def submit_job(self, program: str, program_format: ProgramFormat, num_shots: int) -> MockJob:  # ruff:ignore[unused-method-parameter]
         """Submit a mock job to the device.
 
         Args:
@@ -563,7 +563,7 @@ def registered_serializer() -> Iterator[ProgramFormat]:
         The program format the serializer is registered for.
     """
 
-    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-argument]
+    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-parameter]
         return f"CUSTOM1 program for {circuit.name}"
 
     register_program_serializer(ProgramFormat.CUSTOM1, serializer)
@@ -618,7 +618,7 @@ def registered_binary_serializer() -> Iterator[tuple[ProgramFormat, bytes]]:
     """
     payload = b"QPY\x00\x01binary program"
 
-    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> bytes:  # ruff:ignore[unused-function-argument]
+    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> bytes:  # ruff:ignore[unused-function-parameter]
         return payload
 
     register_program_serializer(ProgramFormat.QPY, serializer)
@@ -654,7 +654,7 @@ def mistyped_serializer() -> Iterator[ProgramFormat]:
         The text program format the serializer is registered for.
     """
 
-    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> bytes:  # ruff:ignore[unused-function-argument]
+    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> bytes:  # ruff:ignore[unused-function-parameter]
         return b"not a string"
 
     register_program_serializer(ProgramFormat.CUSTOM2, serializer)
@@ -688,7 +688,7 @@ def replaced_qasm3_serializer() -> Iterator[str]:
     original = program_serializer(ProgramFormat.QASM3)
     assert original is not None
 
-    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-argument]
+    def serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-parameter]
         return program
 
     register_program_serializer(ProgramFormat.QASM3, serializer, replace=True)
@@ -743,7 +743,7 @@ def test_backend_qasm_serialization_failure(
     qasm_module = qasm3 if qasm_module_name == "qasm3" else qasm2
 
     # Monkeypatch qasm dumps to raise an exception
-    def failing_dumps(circuit: object) -> NoReturn:  # ruff:ignore[unused-function-argument]
+    def failing_dumps(circuit: object) -> NoReturn:  # ruff:ignore[unused-function-parameter]
         msg = f"Simulated {qasm_module_name.upper()} conversion failure"
         raise ValueError(msg)
 

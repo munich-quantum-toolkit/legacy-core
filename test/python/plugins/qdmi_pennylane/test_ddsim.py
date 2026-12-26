@@ -8,7 +8,7 @@
 
 """End-to-end PennyLane tests with the DDSIM QDMI device."""
 
-# ruff: file-ignore[missing-return-type-private-function]
+# ruff: file-ignore[missing-return-annotation-for-private-function]
 
 from __future__ import annotations
 
