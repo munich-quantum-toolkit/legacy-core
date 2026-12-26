@@ -29,7 +29,7 @@ keywords = [
   "OpenQASM",
   "QDMI",
   "Qiskit",
-  "quantum-computing"
+  "quantum-computing",
 ]
 license = "MIT"
 license-files = [ "LICENSE" ]
@@ -355,7 +355,7 @@ separate_root_table = "\n\n"
 extend-ignore-re = [
   "(?Rm)^.*(#|//)\\s*spellchecker:disable-line$",                      # ignore line
   "(?s)(#|//)\\s*spellchecker:off.*?\\n\\s*(#|//)\\s*spellchecker:on", # ignore block
-  "FoMaC"
+  "FoMaC",
 ]
 
 [tool.typos.default.extend-words]
@@ -410,7 +410,7 @@ exclude_also = [
   "def __dir__()",             # Ignore __dir__ method that exists mainly for better IDE support
   "if TYPE_CHECKING:",
   "raise AssertionError",
-  "raise NotImplementedError"
+  "raise NotImplementedError",
 ]
 skip_empty = true
 show_missing = true

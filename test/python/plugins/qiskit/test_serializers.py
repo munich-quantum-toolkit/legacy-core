@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from mqt.core.plugins.qiskit import QDMIBackend
 
 
-def _serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-argument]
+def _serializer(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-parameter]
     """Returns a fixed program.
 
     Args:
@@ -126,7 +126,7 @@ def test_second_serializer_for_one_format_is_rejected() -> None:
 def test_replace_overrides_an_existing_serializer() -> None:
     """``replace=True`` puts the new serializer in place of the old one."""
 
-    def other(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-argument]
+    def other(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-parameter]
         return "other program"
 
     registry = _registry()
@@ -203,7 +203,7 @@ def test_entry_point_that_fails_to_load_warns() -> None:
 def test_runtime_registration_beats_an_entry_point() -> None:
     """A serializer registered at run time wins over one from an entry point."""
 
-    def other(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-argument]
+    def other(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-parameter]
         return "other program"
 
     registry = _registry([_entry_point("CUSTOM2", "pkg.mod:serializer", _serializer)])
@@ -215,7 +215,7 @@ def test_runtime_registration_beats_an_entry_point() -> None:
 def test_registration_during_discovery_wins() -> None:
     """A serializer registered while an entry point loads keeps precedence."""
 
-    def other(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-argument]
+    def other(circuit: QuantumCircuit, backend: QDMIBackend) -> str:  # ruff:ignore[unused-function-parameter]
         return "other program"
 
     def register_other() -> None:

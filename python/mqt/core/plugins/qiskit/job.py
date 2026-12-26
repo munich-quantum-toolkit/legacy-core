@@ -59,7 +59,7 @@ def _cancel_jobs(jobs: Sequence[QDMIJobHandle]) -> bool:
     for job in {id(handle): handle for handle in jobs}.values():
         try:
             job.cancel()
-        except BaseException:  # ruff:ignore[blind-except] Cleanup must preserve the original failure, even on interruption.
+        except BaseException:  # ruff:ignore[catch-exception-or-base-exception] Cleanup must preserve the original failure, even on interruption.
             success = False
     return success
 
